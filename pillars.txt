@@ -1,0 +1,117 @@
+OOPS
+pillars of OOP
+(i) abstraction - helps achieveing the hide of necessary logic and expose the definition only
+(ii) inheritance - helps use the base class properties and methods
+(iii) polymorphism - helps in method overloading and method overrding compiler time-method overloading and run time-method overriding method overloading achieved in same class but method overriding needs inheritance or abstraction or interface
+(iv) encapsulation - wrapping up of data into single class or namespace
+
+abstraction
+(i) can able to hold the instance fields and state fields
+(ii) can able to have the constructors
+(iii) can able to have the implementations
+(iv) can able to have option to override the implementation
+(v) can able to have must override the method also available
+
+public abstract class account
+{
+	public accountinfo _accountinfor
+	public account(accountinfo accouninfo)
+	{
+		_accountinfo = accountinfo;
+	}
+	public virtual string Netsalary(int totalsalary)
+	{
+		return totalsalary-6000;
+	}
+	public string balance(int salary)
+	{
+		return salary;
+	}
+	public abstract string credit(string amount);
+}
+public class SavingAccount:account
+{
+	public accountinfo _accountinfo;
+	public SavingsAccount(accountinfo accountinfo):base(accountinfo)
+	{
+		_accountinfo = accountinfo;
+	}
+	public override string credit(int salary)
+	{
+		return salary+50000;
+	}
+}
+
+interface will not able to have method implementation before c# 8 after c# 8 method siwll have implementation but still not have the ability to hold the instance and constructors
+inheritance
+(i) use to get base class behaviour
+(ii) can able to override the base class behavior using abstract or virtual
+(iii) using this able to achieve run time polymorphism
+(iv) using new keyword to avoid compiler warning when use intentionaly using the same method name in base and child class without run time polymorphism
+public class parent
+{
+	public string fathername;
+	public parent(string fatherName)
+	{
+		this.fathername = fathername;
+	}
+	public string hand;
+	public virtual void setHand(string hand)
+	{
+		this.hand = hand;
+	}
+}
+public class son:parent
+{
+	public son(string grandfathername):base(grandfathername)
+	{
+		
+	}
+	public override void setHand(string hand)
+	{
+		base.hand = hand;
+	}
+}
+
+
+(iii)polymorphism
+(i) compile time polymorphism - method overloading
+(ii) run time polymorphism - method overriding
+(iii) need inheritance to achieve run tim epolymorphism
+(iv) must use virtual or override in base clss to use run time polymoprphsim
+(v) if parent is left ahnd we can able to override deth son to left hand with other parent behaviour
+
+(iv) encapsulation
+(i) wrapping up of group data into single class or namespace
+(ii) by creating private fields and allow the validation and set the field using getter and setter
+(iii) restrict class access or method access using access specifiers
+public class Test
+{
+    // Private field (hidden from outside world)
+    private int _marks;
+
+    // Public property to encapsulate _marks
+    public int Marks
+    {
+        get { return _marks; }
+        set
+        {
+            if (value >= 0 && value <= 100)  // validation logic
+            {
+                _marks = value;
+            }
+            else
+            {
+                throw new ArgumentException("Marks must be between 0 and 100");
+            }
+        }
+    }
+}
+
+
+Access Specifiers
+(i) public - access everyone
+(ii) private - access only inside the class
+(iii) protected - access by same class and inherited class in same namespace and different namespace if the class is inherited
+(iv) internal - access by same class and other class in same space but not in different namespace
+(v) protected internal - give the flexibility of protected and internal
